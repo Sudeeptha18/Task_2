@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Spotify Redesign — Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f5f0e8;
+  --cream2:#ede6d6;
+  --warm:#c8a96e;
+  --warm2:#e8c584;
+  --brown:#2a1f14;
+  --brown2:#3d2e1e;
+  --brown3:#5c4433;
+  --green:#1db954;
+  --green2:#1ed760;
+  --surface:rgba(255,255,255,0.06);
+  --border:rgba(200,169,110,0.2);
+  --text-main:#f5f0e8;
+  --text-dim:rgba(245,240,232,0.5);
+  --text-dimmer:rgba(245,240,232,0.28);
+  --font-display:'Playfair Display',serif;
+  --font-body:'Instrument Sans',sans-serif;
+  --font-mono:'DM Mono',monospace;
+  --r:20px;
+}
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--brown);
+  color:var(--text-main);
+  font-family:var(--font-body);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+/* ── PHONE FRAME ── */
+.phone{
+  width:390px;
+  height:844px;
+  border-radius:52px;
+  background:var(--brown);
+  border:2px solid rgba(200,169,110,0.3);
+  box-shadow:
+    0 0 0 6px rgba(42,31,20,0.8),
+    0 0 0 8px rgba(200,169,110,0.15),
+    0 60px 120px rgba(0,0,0,0.8),
+    inset 0 1px 0 rgba(200,169,110,0.2);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* NOTCH */
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:126px;height:34px;
+  background:var(--brown);
+  border-radius:0 0 20px 20px;
+  z-index:100;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.notch-camera{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(200,169,110,0.25);
+  border:1px solid rgba(200,169,110,0.15);
+}
+.notch-speaker{
+  width:50px;height:5px;border-radius:10px;
+  background:rgba(200,169,110,0.12);
+}
+
+/* STATUS BAR */
+.status-bar{
+  height:44px;display:flex;align-items:flex-end;
+  padding:0 28px 6px;
+  justify-content:space-between;
+  font-family:var(--font-mono);font-size:0.65rem;
+  color:var(--text-dim);
+  flex-shrink:0;
+  position:relative;z-index:50;
+}
+.status-icons{display:flex;gap:6px;align-items:center}
+
+/* SCROLL AREA */
+.app-scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+  position:relative;
+}
+.app-scroll::-webkit-scrollbar{display:none}
+
+/* ── HERO HEADER ── */
+.hero-header{
+  position:relative;
+  padding:16px 24px 0;
+}
+.header-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.logo-mark{
+  display:flex;align-items:center;gap:8px;
+}
+.logo-dot{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;
+  box-shadow:0 0 12px rgba(29,185,84,0.4);
+}
+.logo-name{
+  font-family:var(--font-display);
+  font-size:1.1rem;font-weight:700;
+  letter-spacing:-0.01em;
+  color:var(--text-main);
+}
+.header-actions{display:flex;gap:8px;align-items:center}
+.hbtn{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;cursor:pointer;
+  transition:all 0.2s;
+}
+.hbtn:hover{background:rgba(200,169,110,0.12)}
+.avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,#c8a96e,#e8c584);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:600;color:var(--brown);
+  border:2px solid rgba(200,169,110,0.4);
+}
+
+/* GREETING */
+.greeting{
+  font-family:var(--font-display);
+  font-size:1.8rem;font-weight:800;
+  line-height:1.1;letter-spacing:-0.02em;
+  margin-bottom:4px;
+}
+.greeting .italic{font-style:italic;color:var(--warm)}
+.subgreeting{
+  font-size:0.78rem;color:var(--text-dim);
+  letter-spacing:0.03em;margin-bottom:24px;
+}
+
+/* TABS */
+.tabs{
+  display:flex;gap:6px;margin-bottom:0;
+  padding-bottom:0;
+}
+.tab{
+  padding:8px 18px;border-radius:100px;
+  font-size:0.8rem;font-weight:600;
+  cursor:pointer;transition:all 0.25s;
+  letter-spacing:0.02em;border:1px solid transparent;
+  white-space:nowrap;
+}
+.tab.active{
+  background:var(--warm);color:var(--brown);
+  border-color:var(--warm);
+  box-shadow:0 0 16px rgba(200,169,110,0.3);
+}
+.tab.inactive{
+  background:var(--surface);
+  color:var(--text-dim);
+  border-color:var(--border);
+}
+.tab:hover:not(.active){color:var(--text-main);border-color:rgba(200,169,110,0.3)}
+
+/* DIVIDER LINE */
+.divider{
+  height:1px;background:var(--border);
+  margin:16px 24px 0;
+}
+
+/* ── FEATURED CARD (BIG) ── */
+.section-pad{padding:0 20px}
+.section-label{
+  font-family:var(--font-mono);font-size:0.65rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--warm);margin-bottom:14px;padding-top:24px;
+}
+
+.featured-card{
+  border-radius:var(--r);overflow:hidden;
+  position:relative;height:220px;
+  cursor:pointer;
+  transition:transform 0.3s;
+  margin-bottom:4px;
+}
+.featured-card:hover{transform:scale(0.98)}
+.featured-card:active{transform:scale(0.96)}
+
+.fc-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:7rem;
+  overflow:hidden;
+}
+.fc-bg::before{
+  content:'';position:absolute;inset:0;
+  background:inherit;filter:blur(0);
+}
+.fc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(42,31,20,0.3) 0%,rgba(42,31,20,0.7) 100%);
+}
+.fc-content{
+  position:absolute;inset:0;
+  padding:20px 22px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.fc-eyebrow{
+  font-family:var(--font-mono);font-size:0.6rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(245,240,232,0.6);margin-bottom:6px;
+}
+.fc-title{
+  font-family:var(--font-display);
+  font-size:1.5rem;font-weight:800;
+  line-height:1.1;letter-spacing:-0.02em;
+  margin-bottom:4px;
+}
+.fc-sub{font-size:0.75rem;color:rgba(245,240,232,0.65);margin-bottom:14px}
+.fc-actions{display:flex;gap:10px;align-items:center}
+.play-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+  box-shadow:0 4px 20px rgba(29,185,84,0.5);
+  cursor:pointer;transition:all 0.2s;flex-shrink:0;
+}
+.play-btn:hover{transform:scale(1.08);background:var(--green2)}
+.fc-meta{font-size:0.72rem;color:rgba(245,240,232,0.5)}
+
+/* ── HORIZONTAL SCROLL ROW ── */
+.hscroll{
+  display:flex;gap:14px;
+  overflow-x:auto;scrollbar-width:none;
+  padding:0 20px 4px;
+  margin:0 -0px;
+}
+.hscroll::-webkit-scrollbar{display:none}
+
+/* ALBUM CARD */
+.album-card{
+  flex-shrink:0;width:130px;cursor:pointer;
+  transition:transform 0.2s;
+}
+.album-card:hover{transform:translateY(-3px)}
+.album-art{
+  width:130px;height:130px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;margin-bottom:10px;overflow:hidden;
+  position:relative;
+  border:1px solid rgba(255,255,255,0.06);
+  flex-shrink:0;
+}
+.album-art-inner{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;
+}
+.album-title{
+  font-size:0.82rem;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-bottom:2px;
+}
+.album-artist{font-size:0.72rem;color:var(--text-dim)}
+
+/* ARTIST CARD */
+.artist-card{
+  flex-shrink:0;width:100px;cursor:pointer;text-align:center;
+  transition:transform 0.2s;
+}
+.artist-card:hover{transform:translateY(-3px)}
+.artist-img{
+  width:100px;height:100px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;margin-bottom:8px;
+  border:2px solid var(--border);
+  overflow:hidden;position:relative;
+}
+.artist-img-inner{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;
+}
+.artist-name{font-size:0.75rem;font-weight:600;color:var(--text-main)}
+.artist-followers{font-size:0.65rem;color:var(--text-dim)}
+
+/* RECENTLY PLAYED LIST */
+.rp-list{display:flex;flex-direction:column;gap:2px;padding:0 20px}
+.rp-item{
+  display:flex;align-items:center;gap:14px;
+  padding:10px 12px;border-radius:12px;
+  cursor:pointer;transition:background 0.2s;
+}
+.rp-item:hover{background:var(--surface)}
+.rp-thumb{
+  width:50px;height:50px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex-shrink:0;
+  border:1px solid rgba(255,255,255,0.06);
+  overflow:hidden;position:relative;
+}
+.rp-thumb-inner{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;
+}
+.rp-info{flex:1;min-width:0}
+.rp-title{font-size:0.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-sub{font-size:0.72rem;color:var(--text-dim)}
+.rp-meta{
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+}
+.rp-duration{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dimmer)}
+.rp-badge{
+  padding:2px 8px;border-radius:100px;
+  font-size:0.6rem;font-weight:600;letter-spacing:0.05em;
+}
+.badge-new{background:rgba(29,185,84,0.2);color:var(--green2)}
+.badge-hot{background:rgba(200,169,110,0.2);color:var(--warm2)}
+
+/* ── NOW PLAYING BAR ── */
+.now-playing{
+  flex-shrink:0;
+  margin:12px 16px 8px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#2a2018,#1e1810);
+  border:1px solid rgba(200,169,110,0.25);
+  padding:12px 16px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.now-playing:hover{transform:scale(0.99)}
+.np-glow{
+  position:absolute;top:-20px;left:20px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(200,169,110,0.12);
+  filter:blur(30px);pointer-events:none;
+}
+.np-art{
+  width:46px;height:46px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  overflow:hidden;position:relative;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+.np-art-inner{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+}
+.np-info{flex:1;min-width:0}
+.np-song{font-size:0.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-artist{font-size:0.72rem;color:var(--text-dim)}
+.np-progress{
+  height:2px;background:rgba(255,255,255,0.1);
+  border-radius:2px;margin-top:6px;
+}
+.np-progress-fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--warm),var(--green));
+  width:38%;transition:width 0.5s;
+}
+.np-controls{display:flex;gap:10px;align-items:center}
+.np-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:none;background:transparent;
+  color:var(--text-dim);font-size:1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.np-btn:hover{color:var(--text-main);transform:scale(1.1)}
+.np-play{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--text-main);color:var(--brown);
+  font-size:0.9rem;
+}
+.np-play:hover{background:var(--warm);transform:scale(1.08)}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  flex-shrink:0;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:10px 20px 20px;
+  border-top:1px solid var(--border);
+  background:rgba(42,31,20,0.95);
+  backdrop-filter:blur(20px);
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;transition:all 0.2s;padding:6px 12px;border-radius:12px;
+  min-width:56px;
+}
+.nav-item:hover{background:var(--surface)}
+.nav-icon{font-size:1.2rem;line-height:1}
+.nav-label{
+  font-size:0.6rem;font-weight:600;
+  letter-spacing:0.05em;
+  color:var(--text-dimmer);
+  text-transform:uppercase;
+}
+.nav-item.active .nav-label{color:var(--warm)}
+.nav-item.active .nav-icon{filter:drop-shadow(0 0 6px rgba(200,169,110,0.6))}
+
+/* BG COLOR BLOBS */
+.bg-blob{
+  position:fixed;border-radius:50%;
+  filter:blur(80px);pointer-events:none;z-index:-1;
+  opacity:0.35;
+}
+
+/* ALBUM GRADIENT BACKGROUNDS */
+.ag1{background:linear-gradient(135deg,#7c3b1e,#c0541a)}
+.ag2{background:linear-gradient(135deg,#1a3c5e,#2d6fa0)}
+.ag3{background:linear-gradient(135deg,#3d1a5e,#7b35b3)}
+.ag4{background:linear-gradient(135deg,#1a5e3d,#27a36e)}
+.ag5{background:linear-gradient(135deg,#5e1a2e,#b33560)}
+.ag6{background:linear-gradient(135deg,#5e4b1a,#b3903e)}
+
+/* FADE IN ANIMATION */
+.phone{animation:phoneIn 0.8s cubic-bezier(0.16,1,0.3,1) both}
+@keyframes phoneIn{from{opacity:0;transform:translateY(30px) scale(0.96)}to{opacity:1;transform:none}}
+
+.tab-content{display:none}
+.tab-content.active-tab{display:block}
+
+/* MOOD ROW */
+.mood-row{
+  display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;
+  padding:0 20px 4px;
+}
+.mood-row::-webkit-scrollbar{display:none}
+.mood-pill{
+  flex-shrink:0;padding:10px 18px;border-radius:100px;
+  border:1px solid var(--border);background:var(--surface);
+  font-size:0.78rem;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  transition:all 0.25s;
+}
+.mood-pill:hover{border-color:var(--warm);background:rgba(200,169,110,0.1)}
+.mood-pill.active-mood{
+  background:linear-gradient(135deg,rgba(200,169,110,0.2),rgba(232,197,132,0.1));
+  border-color:var(--warm);color:var(--warm2);
+}
+
+/* CHART ROW */
+.chart-card{
+  margin:0 20px 14px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));
+  border:1px solid var(--border);padding:16px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:all 0.2s;
+}
+.chart-card:hover{background:rgba(200,169,110,0.06)}
+.chart-rank{
+  font-family:var(--font-display);font-size:2rem;font-weight:800;
+  color:var(--warm);min-width:40px;text-align:center;
+  line-height:1;
+}
+.chart-info{flex:1}
+.chart-title{font-size:0.9rem;font-weight:600;margin-bottom:2px}
+.chart-meta{font-size:0.72rem;color:var(--text-dim)}
+.chart-trend{font-size:0.7rem;color:var(--green2);font-family:var(--font-mono)}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch">
+    <div class="notch-camera"></div>
+    <div class="notch-speaker"></div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <span>●●●</span>
+      <span>WiFi</span>
+      <span>🔋</span>
+    </div>
+  </div>
+
+  <!-- SCROLLABLE CONTENT -->
+  <div class="app-scroll" id="appScroll">
+
+    <!-- HERO HEADER -->
+    <div class="hero-header">
+      <div class="header-row">
+        <div class="logo-mark">
+          <div class="logo-dot">♪</div>
+          <span class="logo-name">spotify</span>
+        </div>
+        <div class="header-actions">
+          <div class="hbtn">🔔</div>
+          <div class="hbtn">⏱</div>
+          <div class="avatar">AR</div>
+        </div>
+      </div>
+
+      <div class="greeting">Good <span class="italic">evening,</span><br/>Arjun.</div>
+      <div class="subgreeting">Wednesday · Your daily mix is ready</div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('all',this)">All</div>
+        <div class="tab inactive" onclick="switchTab('music',this)">Music</div>
+        <div class="tab inactive" onclick="switchTab('podcasts',this)">Podcasts</div>
+        <div class="tab inactive" onclick="switchTab('charts',this)">Charts</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TAB: ALL -->
+    <div id="tab-all" class="tab-content active-tab">
+
+      <!-- FEATURED -->
+      <div class="section-pad">
+        <div class="section-label">// Featured Now</div>
+        <div class="featured-card" onclick="this.style.transform='scale(0.96)';setTimeout(()=>this.style.transform='',200)">
+          <div class="fc-bg ag1">
+            <div style="font-size:8rem;z-index:1">🎸</div>
+          </div>
+          <div class="fc-overlay"></div>
+          <div class="fc-content">
+            <div class="fc-eyebrow">Daily Mix · Rock</div>
+            <div class="fc-title">Midnight<br/><em>Frequencies</em></div>
+            <div class="fc-sub">The Weeknd · Arctic Monkeys · RHCP · +24 more</div>
+            <div class="fc-actions">
+              <div class="play-btn">▶</div>
+              <div class="fc-meta">2 hr 14 min · 32 songs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOOD PILLS -->
+      <div class="section-pad" style="padding-bottom:0">
+        <div class="section-label">// Your Mood</div>
+      </div>
+      <div class="mood-row">
+        <div class="mood-pill active-mood">🌙 Late Night</div>
+        <div class="mood-pill">⚡ Energy</div>
+        <div class="mood-pill">😌 Chill</div>
+        <div class="mood-pill">💪 Workout</div>
+        <div class="mood-pill">🎯 Focus</div>
+        <div class="mood-pill">❤️ Romance</div>
+      </div>
+
+      <!-- RECENTLY PLAYED -->
+      <div class="section-pad">
+        <div class="section-label">// Recently Played</div>
+      </div>
+      <div class="rp-list">
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag3" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎹</div></div>
+          <div class="rp-info">
+            <div class="rp-title">Blinding Lights</div>
+            <div class="rp-sub">The Weeknd · After Hours</div>
+          </div>
+          <div class="rp-meta">
+            <div class="rp-duration">3:20</div>
+            <div class="rp-badge badge-hot">🔥 HOT</div>
+          </div>
+        </div>
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag2" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎵</div></div>
+          <div class="rp-info">
+            <div class="rp-title">505</div>
+            <div class="rp-sub">Arctic Monkeys · Favourite Worst Nightmare</div>
+          </div>
+          <div class="rp-meta">
+            <div class="rp-duration">4:13</div>
+          </div>
+        </div>
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag5" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎤</div></div>
+          <div class="rp-info">
+            <div class="rp-title">As It Was</div>
+            <div class="rp-sub">Harry Styles · Harry's House</div>
+          </div>
+          <div class="rp-meta">
+            <div class="rp-duration">2:37</div>
+            <div class="rp-badge badge-new">NEW</div>
+          </div>
+        </div>
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag4" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎸</div></div>
+          <div class="rp-info">
+            <div class="rp-title">Mr. Brightside</div>
+            <div class="rp-sub">The Killers · Hot Fuss</div>
+          </div>
+          <div class="rp-meta">
+            <div class="rp-duration">3:42</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALBUMS ROW -->
+      <div class="section-pad">
+        <div class="section-label">// New Releases</div>
+      </div>
+      <div class="hscroll">
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag1">🎸</div></div>
+          <div class="album-title">MOTOMAMI</div>
+          <div class="album-artist">Rosalía</div>
+        </div>
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag3">🌌</div></div>
+          <div class="album-title">Starboy</div>
+          <div class="album-artist">The Weeknd</div>
+        </div>
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag2">🌊</div></div>
+          <div class="album-title">Blonde</div>
+          <div class="album-artist">Frank Ocean</div>
+        </div>
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag5">🌹</div></div>
+          <div class="album-title">Fine Line</div>
+          <div class="album-artist">Harry Styles</div>
+        </div>
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag6">⚡</div></div>
+          <div class="album-title">AM</div>
+          <div class="album-artist">Arctic Monkeys</div>
+        </div>
+      </div>
+
+      <!-- ARTISTS ROW -->
+      <div class="section-pad">
+        <div class="section-label">// Top Artists</div>
+      </div>
+      <div class="hscroll" style="padding-bottom:16px">
+        <div class="artist-card">
+          <div class="artist-img"><div class="artist-img-inner ag3">🌙</div></div>
+          <div class="artist-name">The Weeknd</div>
+          <div class="artist-followers">108M followers</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-img"><div class="artist-img-inner ag2">🎸</div></div>
+          <div class="artist-name">Arctic Monkeys</div>
+          <div class="artist-followers">24M followers</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-img"><div class="artist-img-inner ag5">🎤</div></div>
+          <div class="artist-name">Harry Styles</div>
+          <div class="artist-followers">67M followers</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-img"><div class="artist-img-inner ag1">🌊</div></div>
+          <div class="artist-name">Frank Ocean</div>
+          <div class="artist-followers">19M followers</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-img"><div class="artist-img-inner ag6">✨</div></div>
+          <div class="artist-name">Beyoncé</div>
+          <div class="artist-followers">88M followers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: MUSIC -->
+    <div id="tab-music" class="tab-content">
+      <div class="section-pad">
+        <div class="section-label">// Your Library</div>
+      </div>
+      <div class="hscroll">
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag4">💿</div></div>
+          <div class="album-title">Liked Songs</div>
+          <div class="album-artist">482 songs</div>
+        </div>
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag1">🎧</div></div>
+          <div class="album-title">Late Night Drive</div>
+          <div class="album-artist">Playlist · 34 songs</div>
+        </div>
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag5">🌙</div></div>
+          <div class="album-title">Midnight Vibes</div>
+          <div class="album-artist">Playlist · 21 songs</div>
+        </div>
+        <div class="album-card">
+          <div class="album-art"><div class="album-art-inner ag2">⚡</div></div>
+          <div class="album-title">Gym Session</div>
+          <div class="album-artist">Playlist · 48 songs</div>
+        </div>
+      </div>
+      <div class="section-pad">
+        <div class="section-label">// Made For You</div>
+      </div>
+      <div class="rp-list">
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag3" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎯</div></div>
+          <div class="rp-info">
+            <div class="rp-title">Daily Mix 1</div>
+            <div class="rp-sub">The Weeknd, Harry Styles, Frank Ocean</div>
+          </div>
+          <div class="rp-meta"><div class="rp-duration">∞</div></div>
+        </div>
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag6" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎸</div></div>
+          <div class="rp-info">
+            <div class="rp-title">Daily Mix 2</div>
+            <div class="rp-sub">Arctic Monkeys, The Killers, Radiohead</div>
+          </div>
+          <div class="rp-meta"><div class="rp-duration">∞</div></div>
+        </div>
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag2" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🌊</div></div>
+          <div class="rp-info">
+            <div class="rp-title">Discover Weekly</div>
+            <div class="rp-sub">Fresh picks every Monday</div>
+          </div>
+          <div class="rp-meta"><div class="rp-badge badge-new">NEW</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: PODCASTS -->
+    <div id="tab-podcasts" class="tab-content">
+      <div class="section-pad">
+        <div class="section-label">// Continue Listening</div>
+      </div>
+      <div class="rp-list">
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎙️</div></div>
+          <div class="rp-info">
+            <div class="rp-title">Lex Fridman Podcast</div>
+            <div class="rp-sub">Ep. 431 · 48 min left</div>
+          </div>
+          <div class="rp-meta"><div class="rp-duration">2:14:00</div></div>
+        </div>
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag4" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🧠</div></div>
+          <div class="rp-info">
+            <div class="rp-title">Huberman Lab</div>
+            <div class="rp-sub">Ep. 189 · 1hr 2min left</div>
+          </div>
+          <div class="rp-meta"><div class="rp-duration">2:48:00</div></div>
+        </div>
+        <div class="rp-item">
+          <div class="rp-thumb"><div class="rp-thumb-inner ag5" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">📡</div></div>
+          <div class="rp-info">
+            <div class="rp-title">99% Invisible</div>
+            <div class="rp-sub">Ep. 550 · New episode</div>
+          </div>
+          <div class="rp-meta"><div class="rp-badge badge-new">NEW</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: CHARTS -->
+    <div id="tab-charts" class="tab-content">
+      <div class="section-pad">
+        <div class="section-label">// Global Top 50</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-rank">1</div>
+        <div class="rp-thumb"><div class="rp-thumb-inner ag3" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🌙</div></div>
+        <div class="chart-info">
+          <div class="chart-title">Timeless</div>
+          <div class="chart-meta">The Weeknd · Hurry Up Tomorrow</div>
+          <div class="chart-trend">▲ +2 this week</div>
+        </div>
+        <div class="play-btn" style="width:36px;height:36px;font-size:0.9rem">▶</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-rank">2</div>
+        <div class="rp-thumb"><div class="rp-thumb-inner ag5" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🎤</div></div>
+        <div class="chart-info">
+          <div class="chart-title">Beautiful Things</div>
+          <div class="chart-meta">Benson Boone · Fireworks & Rollerblades</div>
+          <div class="chart-trend">= Same position</div>
+        </div>
+        <div class="play-btn" style="width:36px;height:36px;font-size:0.9rem">▶</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-rank">3</div>
+        <div class="rp-thumb"><div class="rp-thumb-inner ag1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🔥</div></div>
+        <div class="chart-info">
+          <div class="chart-title">Espresso</div>
+          <div class="chart-meta">Sabrina Carpenter · Short n' Sweet</div>
+          <div class="chart-trend">▼ -1 this week</div>
+        </div>
+        <div class="play-btn" style="width:36px;height:36px;font-size:0.9rem">▶</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-rank">4</div>
+        <div class="rp-thumb"><div class="rp-thumb-inner ag2" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">💫</div></div>
+        <div class="chart-info">
+          <div class="chart-title">Die With A Smile</div>
+          <div class="chart-meta">Lady Gaga, Bruno Mars</div>
+          <div class="chart-trend">▲ +5 this week</div>
+        </div>
+        <div class="play-btn" style="width:36px;height:36px;font-size:0.9rem">▶</div>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+  </div>
+
+  <!-- NOW PLAYING BAR -->
+  <div class="now-playing">
+    <div class="np-glow"></div>
+    <div class="np-art"><div class="np-art-inner ag3" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem">🌙</div></div>
+    <div class="np-info">
+      <div class="np-song">Blinding Lights</div>
+      <div class="np-artist">The Weeknd · After Hours</div>
+      <div class="np-progress"><div class="np-progress-fill" id="progressBar"></div></div>
+    </div>
+    <div class="np-controls">
+      <button class="np-btn">⏮</button>
+      <button class="np-btn np-play" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="np-btn">⏭</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item active">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Home</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">🔍</div>
+      <div class="nav-label">Search</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">📚</div>
+      <div class="nav-label">Library</div>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">＋</div>
+      <div class="nav-label">Create</div>
+    </div>
+  </div>
+</div>
+
+<!-- REDESIGN NOTES PANEL (outside phone) -->
+<div style="position:fixed;right:40px;top:50%;transform:translateY(-50%);width:260px;display:flex;flex-direction:column;gap:14px">
+  <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;color:#c8a96e;margin-bottom:4px">Design Changes</div>
+  <div style="background:rgba(42,31,20,0.9);border:1px solid rgba(200,169,110,0.2);border-radius:14px;padding:16px;backdrop-filter:blur(10px)">
+    <div style="font-size:0.7rem;font-family:'DM Mono',monospace;color:#c8a96e;letter-spacing:0.1em;margin-bottom:8px">01 · TYPOGRAPHY</div>
+    <p style="font-size:0.78rem;color:rgba(245,240,232,0.65);line-height:1.6;font-family:'Instrument Sans',sans-serif">Replaced generic sans-serif with <strong style="color:#f5f0e8">Playfair Display</strong> for headings — editorial, warm, memorable vs Spotify's cold Circular font.</p>
+  </div>
+  <div style="background:rgba(42,31,20,0.9);border:1px solid rgba(200,169,110,0.2);border-radius:14px;padding:16px;backdrop-filter:blur(10px)">
+    <div style="font-size:0.7rem;font-family:'DM Mono',monospace;color:#c8a96e;letter-spacing:0.1em;margin-bottom:8px">02 · COLOR PALETTE</div>
+    <p style="font-size:0.78rem;color:rgba(245,240,232,0.65);line-height:1.6;font-family:'Instrument Sans',sans-serif">Swapped cold black-on-green for a <strong style="color:#f5f0e8">warm amber/brown/cream</strong> palette — feels premium and intimate, like vinyl record culture.</p>
+  </div>
+  <div style="background:rgba(42,31,20,0.9);border:1px solid rgba(200,169,110,0.2);border-radius:14px;padding:16px;backdrop-filter:blur(10px)">
+    <div style="font-size:0.7rem;font-family:'DM Mono',monospace;color:#c8a96e;letter-spacing:0.1em;margin-bottom:8px">03 · PERSONALIZATION</div>
+    <p style="font-size:0.78rem;color:rgba(245,240,232,0.65);line-height:1.6;font-family:'Instrument Sans',sans-serif">Added <strong style="color:#f5f0e8">Mood Pills</strong> and a personal greeting — reduces the friction of "what should I play?" through contextual UX.</p>
+  </div>
+  <div style="background:rgba(42,31,20,0.9);border:1px solid rgba(200,169,110,0.2);border-radius:14px;padding:16px;backdrop-filter:blur(10px)">
+    <div style="font-size:0.7rem;font-family:'DM Mono',monospace;color:#c8a96e;letter-spacing:0.1em;margin-bottom:8px">04 · HERO CARD</div>
+    <p style="font-size:0.78rem;color:rgba(245,240,232,0.65);line-height:1.6;font-family:'Instrument Sans',sans-serif">Replaced the cramped grid of 6 small cards with a <strong style="color:#f5f0e8">single immersive featured card</strong> — reduces cognitive load, increases visual impact.</p>
+  </div>
+  <div style="background:rgba(42,31,20,0.9);border:1px solid rgba(200,169,110,0.2);border-radius:14px;padding:16px;backdrop-filter:blur(10px)">
+    <div style="font-size:0.7rem;font-family:'DM Mono',monospace;color:#c8a96e;letter-spacing:0.1em;margin-bottom:8px">05 · NOW PLAYING</div>
+    <p style="font-size:0.78rem;color:rgba(245,240,232,0.65);line-height:1.6;font-family:'Instrument Sans',sans-serif">Redesigned mini-player with an <strong style="color:#f5f0e8">inline progress bar</strong> and warm glow effect — more glanceable, more musical.</p>
+  </div>
+</div>
+
+<script>
+let playing=false;
+let progress=38;
+let animId;
+
+function togglePlay(){
+  playing=!playing;
+  document.getElementById('playBtn').textContent=playing?'⏸':'▶';
+  if(playing) animProgress(); else cancelAnimationFrame(animId);
+}
+
+function animProgress(){
+  progress+=0.015;
+  if(progress>100) progress=0;
+  document.getElementById('progressBar').style.width=progress+'%';
+  animId=requestAnimationFrame(animProgress);
+}
+
+function switchTab(name, el){
+  // Update tabs
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.classList.remove('active');t.classList.add('inactive');
+  });
+  el.classList.remove('inactive');el.classList.add('active');
+  // Show content
+  document.querySelectorAll('.tab-content').forEach(t=>{
+    t.classList.remove('active-tab');
+  });
+  document.getElementById('tab-'+name).classList.add('active-tab');
+  // Scroll back to top
+  document.getElementById('appScroll').scrollTop=0;
+}
+
+// Mood pill interaction
+document.querySelectorAll('.mood-pill').forEach(p=>{
+  p.addEventListener('click',function(){
+    document.querySelectorAll('.mood-pill').forEach(x=>x.classList.remove('active-mood'));
+    this.classList.add('active-mood');
+  });
+});
+</script>
+</body>
+</html>
